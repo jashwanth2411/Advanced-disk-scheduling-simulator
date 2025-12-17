@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Disk Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <h1>Disk<span>Scheduler</span></h1>
+
+    <div class="dashboard">
+        <div class="card controls">
+            <h2>Configuration</h2>
+            
+            <div class="form-group">
+                <label>Scheduling Algorithm</label>
+                <select id="algo">
+                    <option value="FCFS">FCFS (First Come First Serve)</option>
+                    <option value="SSTF">SSTF (Shortest Seek Time First)</option>
+                    <option value="SCAN">SCAN (Elevator)</option>
+                    <option value="CSCAN">C-SCAN (Circular SCAN)</option>
+                    <option value="LOOK">LOOK</option>
+                    <option value="CLOOK">C-LOOK</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Direction (SCAN/LOOK only)</label>
+                <select id="direction">
+                    <option value="right">High (Right &rarr;)</option>
+                    <option value="left">Low (Left &larr;)</option>
+                </select>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;">
+
+            <div class="form-group">
+                <label>Initial Head Position</label>
+                <input type="number" id="headPos" value="50" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Disk Size (Max Track)</label>
+                <input type="number" id="diskSize" value="199" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Request Queue</label>
+                <input type="text" id="reqQueue" value="82, 170, 43, 140, 24, 16, 190" placeholder="Separate by comma">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="randomizeData()">Randomize</button>
+                <button class="btn-primary" onclick="simulate()">Run Simulation</button>
+            </div>
+        </div>
+
+        <div class="card results">
+            <div class="results-header">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalSeek">0</div>
+                    <div class="stat-label">Total Head Movement</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgSeek">0</div>
+                    <div class="stat-label">Average Seek Time</div>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="diskChart"></canvas>
+            </div>
+
+            <div class="sequence-container">
+                <span class="seq-label">Processing Sequence:</span>
+                <div class="chip-wrapper" id="seqChips">
+                    <span class="chip">Ready</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
